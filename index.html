@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06142f">
+  <meta name="description" content="ORIVIA — Shop, TV, actualités, bâtiment et services.">
+  <title>ORIVIA APP</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark">✦</span><span>ORIVIA <b>APP</b></span></div>
+    <span class="tag">INNOVER • CONSTRUIRE • CONNECTER</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">BIENVENUE DANS TON UNIVERS</p>
+      <h1>Tout ORIVIA,<br><em>dans ta poche.</em></h1>
+      <p class="intro">Une seule application pour découvrir nos produits, nos médias, nos projets et nos services.</p>
+      <button id="installBtn" class="install" hidden>Installer ORIVIA APP</button>
+      <p id="installHelp" class="hint">Application en préparation — installation disponible lorsque le site sera publié et configuré.</p>
+    </section>
+    <section class="tiles" aria-label="Espaces ORIVIA">
+      <a class="tile" href="#shop"><span>🛍️</span><strong>ORIVIA Shop</strong><small>Produits et équipements</small></a>
+      <a class="tile" href="#tv"><span>📺</span><strong>ORIVIA TV</strong><small>Vidéos et reportages</small></a>
+      <a class="tile" href="#news"><span>📰</span><strong>Actualités</strong><small>Informations et culture</small></a>
+      <a class="tile" href="#building"><span>🏗️</span><strong>Bâtiment & BTP</strong><small>Travaux et architecture</small></a>
+      <a class="tile" href="#business"><span>🤝</span><strong>Entreprises</strong><small>Services et partenaires</small></a>
+      <a class="tile" href="#account"><span>👤</span><strong>Mon espace</strong><small>Compte utilisateur</small></a>
+    </section>
+    <section class="notice">
+      <h2>ORIVIA grandit avec vous.</h2>
+      <p>Les espaces sont présentés ici. Les commandes, comptes et publications seront activés après la mise en place du système sécurisé et de la base de données.</p>
+    </section>
+    <footer>© <span id="year"></span> ORIVIA — Tous droits réservés.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

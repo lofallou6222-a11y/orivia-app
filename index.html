@@ -1,42 +1,249 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#06142f">
-  <meta name="description" content="ORIVIA — Shop, TV, actualités, bâtiment et services.">
-  <title>ORIVIA APP</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>ORIVIA – Originalité, Vision et Avenir</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f6f8;color:#101827;padding-bottom:85px}
+button{cursor:pointer;border:0;font:inherit}
+header{background:white;padding:12px 16px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px #0000000c}
+.top{display:flex;align-items:center;justify-content:space-between}
+.menu{font-size:27px;background:none;color:#101827}
+.logo{text-align:center;font-size:36px;font-weight:1000;font-style:italic;letter-spacing:-2px;color:#101827}
+.logo span{color:#ff7900}
+.slogan{font-size:11px;font-weight:bold;text-align:center}
+.slogan span{color:#f47700}
+.actions{font-size:23px;display:flex;gap:15px}
+.search{margin-top:15px;background:#f0f1f4;border:1px solid #ddd;border-radius:30px;padding:13px 16px;display:flex;gap:10px}
+.search input{border:0;outline:none;background:transparent;width:100%;font-size:15px}
+main{padding:15px}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:28px 20px;background:linear-gradient(120deg,#090d17,#241008 65%,#f47700);color:white;min-height:230px;display:flex;align-items:center}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:25px solid #ff7900;border-radius:50%;right:-95px;bottom:-90px;opacity:.65}
+.hero-content{position:relative;z-index:1;max-width:80%}
+.hero h1{font-size:38px;font-style:italic;letter-spacing:-2px}
+.hero h1 span{color:#ff8300}
+.hero .tag{font-size:12px;font-weight:bold;margin:4px 0 25px}
+.hero h2{font-size:23px;line-height:1.25}
+.hero p{font-size:14px;color:#eee;margin-top:8px}
+.hero button{margin-top:17px;background:#ff7900;color:white;padding:12px 20px;border-radius:25px;font-weight:bold}
+.section-title{font-size:22px;font-weight:900;margin:25px 0 15px}
+.section-title span{color:#f47700}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.service{background:white;border-radius:19px;padding:18px 8px 15px;text-align:center;box-shadow:0 3px 12px #0000000c;border:1px solid #eee;min-height:145px}
+.service .ico{font-size:37px;color:#f47700;margin-bottom:9px}
+.service h3{font-size:15px;font-weight:900}
+.service p{font-size:12px;color:#555;line-height:1.4;margin-top:7px}
+.news{display:grid;grid-template-columns:1fr;gap:12px}
+.news-card{height:125px;border-radius:17px;overflow:hidden;padding:18px;color:white;display:flex;align-items:end;background:linear-gradient(120deg,#111827,#d94b00)}
+.news-card:nth-child(2){background:linear-gradient(120deg,#171717,#f47700)}
+.news-card:nth-child(3){background:linear-gradient(120deg,#17283b,#a45b21)}
+.news-card h3{font-size:19px}
+.news-card p{font-size:12px;margin-top:5px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#0d1726;color:white;display:flex;justify-content:space-around;padding:10px 3px max(10px,env(safe-area-inset-bottom));z-index:20;border-radius:22px 22px 0 0}
+.nav-item{background:none;color:white;text-align:center;font-size:11px;min-width:55px}
+.nav-item .ico{font-size:23px;display:block;margin-bottom:4px}
+.nav-item.active{color:#ff7900;font-weight:bold}
+.page{display:none}
+.page.active{display:block}
+.notice{background:white;border-radius:15px;padding:20px;margin-top:20px;line-height:1.6}
+@media(min-width:650px){
+main{max-width:850px;margin:auto}
+.services{grid-template-columns:repeat(3,1fr)}
+.news{grid-template-columns:repeat(3,1fr)}
+.hero{min-height:300px}
+}
+</style>
 </head>
+
 <body>
-  <header class="top">
-    <div class="brand"><span class="mark">✦</span><span>ORIVIA <b>APP</b></span></div>
-    <span class="tag">INNOVER • CONSTRUIRE • CONNECTER</span>
-  </header>
-  <main>
-    <section class="hero">
-      <p class="eyebrow">BIENVENUE DANS TON UNIVERS</p>
-      <h1>Tout ORIVIA,<br><em>dans ta poche.</em></h1>
-      <p class="intro">Une seule application pour découvrir nos produits, nos médias, nos projets et nos services.</p>
-      <button id="installBtn" class="install" hidden>Installer ORIVIA APP</button>
-      <p id="installHelp" class="hint">Application en préparation — installation disponible lorsque le site sera publié et configuré.</p>
-    </section>
-    <section class="tiles" aria-label="Espaces ORIVIA">
-      <a class="tile" href="#shop"><span>🛍️</span><strong>ORIVIA Shop</strong><small>Produits et équipements</small></a>
-      <a class="tile" href="#tv"><span>📺</span><strong>ORIVIA TV</strong><small>Vidéos et reportages</small></a>
-      <a class="tile" href="#news"><span>📰</span><strong>Actualités</strong><small>Informations et culture</small></a>
-      <a class="tile" href="#building"><span>🏗️</span><strong>Bâtiment & BTP</strong><small>Travaux et architecture</small></a>
-      <a class="tile" href="#business"><span>🤝</span><strong>Entreprises</strong><small>Services et partenaires</small></a>
-      <a class="tile" href="#account"><span>👤</span><strong>Mon espace</strong><small>Compte utilisateur</small></a>
-    </section>
-    <section class="notice">
-      <h2>ORIVIA grandit avec vous.</h2>
-      <p>Les espaces sont présentés ici. Les commandes, comptes et publications seront activés après la mise en place du système sécurisé et de la base de données.</p>
-    </section>
-    <footer>© <span id="year"></span> ORIVIA — Tous droits réservés.</footer>
-  </main>
-  <script src="app.js"></script>
+
+<header>
+<div class="top">
+<button class="menu" onclick="showPage('Explorer')">☰</button>
+<div>
+<div class="logo">ORIVI<span>A</span></div>
+<div class="slogan">Originalité, <span>Vision</span> et Avenir</div>
+</div>
+<div class="actions">
+<span onclick="showPage('Notifications')">♧</span>
+<span onclick="showPage('Compte')">👤</span>
+</div>
+</div>
+<div class="search">
+<span>🔍</span>
+<input id="search" placeholder="Rechercher sur ORIVIA..." oninput="filterServices()">
+<span>🎙️</span>
+</div>
+</header>
+
+<main>
+
+<section id="Accueil" class="page active">
+
+<div class="hero">
+<div class="hero-content">
+<h1>ORIVI<span>A</span></h1>
+<div class="tag">Originalité, Vision et Avenir</div>
+<h2>Un seul espace,<br>plusieurs services !</h2>
+<p>Découvrez un univers de médias, commerce, création et services.</p>
+<button onclick="showPage('Explorer')">Découvrir ORIVIA →</button>
+</div>
+</div>
+
+<h2 class="section-title"><span>▌</span> Nos espaces ORIVIA</h2>
+
+<div class="services" id="services">
+
+<div class="service" onclick="showPage('ORIVIA TV')">
+<div class="ico">📺</div>
+<h3>ORIVIA TV</h3>
+<p>Films, Séries, Émissions et Direct</p>
+</div>
+
+<div class="service" onclick="showPage('ORIVIA SHOP')">
+<div class="ico">🛒</div>
+<h3>ORIVIA SHOP</h3>
+<p>Boutique en ligne, achats et livraisons</p>
+</div>
+
+<div class="service" onclick="showPage('ORIVIA PRINT')">
+<div class="ico">🖨️</div>
+<h3>ORIVIA PRINT</h3>
+<p>Flocage, Sérigraphie, Impression et Design</p>
+</div>
+
+<div class="service" onclick="showPage('ORIVIA BTP')">
+<div class="ico">🏗️</div>
+<h3>ORIVIA BTP</h3>
+<p>Construction, Architecture et Services techniques</p>
+</div>
+
+<div class="service" onclick="showPage('ORIVIA ENTREPRISES')">
+<div class="ico">💼</div>
+<h3>ORIVIA ENTREPRISES</h3>
+<p>Annuaire, Services et Partenariats</p>
+</div>
+
+<div class="service" onclick="showPage('ORIVIA SERVICES')">
+<div class="ico">⚙️</div>
+<h3>ORIVIA SERVICES</h3>
+<p>Assistance, demandes et contact</p>
+</div>
+
+</div>
+
+<h2 class="section-title"><span>▌</span> Nouveautés ORIVIA</h2>
+
+<div class="news">
+<div class="news-card">
+<div><h3>🎬 Films & Séries</h3><p>Découvrez nos contenus</p></div>
+</div>
+<div class="news-card">
+<div><h3>👕 Flocage & Impression</h3><p>Création et personnalisation</p></div>
+</div>
+<div class="news-card">
+<div><h3>🏠 BTP & Construction</h3><p>Projets et réalisations</p></div>
+</div>
+</div>
+
+<div class="notice">
+<h3>Bienvenue chez ORIVIA</h3>
+<p>Originalité, Vision et Avenir. Un seul espace pour découvrir plusieurs univers et services.</p>
+</div>
+</section>
+
+<section id="Explorer" class="page">
+<h2 class="section-title">Explorer ORIVIA</h2>
+<div class="notice">
+<h3>Découvrez tous nos univers</h3>
+<p>Retrouvez les médias, le commerce, l'impression, le BTP et les services ORIVIA au même endroit.</p>
+</div>
+<div class="services">
+<div class="service" onclick="showPage('ORIVIA TV')">📺<h3>ORIVIA TV</h3></div>
+<div class="service" onclick="showPage('ORIVIA SHOP')">🛒<h3>ORIVIA SHOP</h3></div>
+<div class="service" onclick="showPage('ORIVIA PRINT')">🖨️<h3>ORIVIA PRINT</h3></div>
+<div class="service" onclick="showPage('ORIVIA BTP')">🏗️<h3>ORIVIA BTP</h3></div>
+<div class="service" onclick="showPage('ORIVIA ENTREPRISES')">💼<h3>ORIVIA ENTREPRISES</h3></div>
+<div class="service" onclick="showPage('ORIVIA SERVICES')">⚙️<h3>ORIVIA SERVICES</h3></div>
+</div>
+</section>
+
+<section id="ORIVIA TV" class="page">
+<h2 class="section-title">📺 ORIVIA TV</h2>
+<div class="notice"><h3>Bienvenue sur ORIVIA TV</h3><p>Films, séries, émissions, actualités, culture et programmes en direct.</p><p>Les contenus seront bientôt disponibles.</p></div>
+</section>
+
+<section id="ORIVIA SHOP" class="page">
+<h2 class="section-title">🛒 ORIVIA SHOP</h2>
+<div class="notice"><h3>La boutique ORIVIA</h3><p>Découvrez bientôt nos produits, commandes et services de livraison.</p></div>
+</section>
+
+<section id="ORIVIA PRINT" class="page">
+<h2 class="section-title">🖨️ ORIVIA PRINT</h2>
+<div class="notice"><h3>Création et impression</h3><p>Logos, affiches, flocage, sérigraphie, impressions et communication visuelle.</p></div>
+</section>
+
+<section id="ORIVIA BTP" class="page">
+<h2 class="section-title">🏗️ ORIVIA BTP</h2>
+<div class="notice"><h3>Construction et architecture</h3><p>Projets de construction, architecture et prestations techniques.</p></div>
+</section>
+
+<section id="ORIVIA ENTREPRISES" class="page">
+<h2 class="section-title">💼 ORIVIA ENTREPRISES</h2>
+<div class="notice"><h3>Notre réseau professionnel</h3><p>Annuaire, entreprises, partenaires et opportunités professionnelles.</p></div>
+</section>
+
+<section id="ORIVIA SERVICES" class="page">
+<h2 class="section-title">⚙️ ORIVIA SERVICES</h2>
+<div class="notice"><h3>Besoin d'un service ?</h3><p>Retrouvez prochainement les demandes d'assistance et les contacts ORIVIA.</p></div>
+</section>
+
+<section id="Compte" class="page">
+<h2 class="section-title">👤 Mon compte</h2>
+<div class="notice"><h3>Espace utilisateur</h3><p>La création de compte et la connexion seront ajoutées dans une prochaine étape.</p></div>
+</section>
+
+<section id="Notifications" class="page">
+<h2 class="section-title">🔔 Notifications</h2>
+<div class="notice"><p>Vous retrouverez ici vos notifications ORIVIA.</p></div>
+</section>
+
+</main>
+
+<footer>
+<button class="nav-item active" onclick="showPage('Accueil',this)"><span class="ico">⌂</span>Accueil</button>
+<button class="nav-item" onclick="showPage('ORIVIA TV',this)"><span class="ico">▣</span>ORIVIA TV</button>
+<button class="nav-item" onclick="showPage('Explorer',this)"><span class="ico">▦</span>Explorer</button>
+<button class="nav-item" onclick="showPage('ORIVIA SHOP',this)"><span class="ico">🛒</span>Boutique</button>
+<button class="nav-item" onclick="showPage('Compte',this)"><span class="ico">♙</span>Mon compte</button>
+</footer>
+
+<script>
+function showPage(name,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+const page=document.getElementById(name);
+if(page) page.classList.add('active');
+document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+if(button) button.classList.add('active');
+else {
+const nav=[...document.querySelectorAll('.nav-item')];
+const index={'Accueil':0,'ORIVIA TV':1,'Explorer':2,'ORIVIA SHOP':3,'Compte':4}[name];
+if(index!==undefined) nav[index].classList.add('active');
+}
+window.scrollTo(0,0);
+}
+function filterServices(){
+const q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('#services .service').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+
 </body>
 </html>
